@@ -36,7 +36,7 @@ test("site handoff and invoice sync require short-lived signed assertions", () =
 test("city-manager endpoints enforce per-city token mapping and city scoping", () => {
   assert.match(source, /CITY_MANAGER_TOKEN_HASHES_JSON/);
   assert.match(source, /lower\(trim\(d\.city\)\)=lower\(trim\(\?\)\)/);
-  assert.match(source, /city_manager:\\"\+String\(city\)/);
+  assert.match(source, /"city_manager:"\+String\(city\)/);
   assert.doesNotMatch(source, /CITY_MANAGER_TOKEN\|\|env\.ADMIN_TOKEN/);
 });
 
