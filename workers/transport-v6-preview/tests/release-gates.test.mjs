@@ -40,6 +40,14 @@ test("city-manager endpoints enforce per-city token mapping and city scoping", (
   assert.doesNotMatch(source, /CITY_MANAGER_TOKEN\|\|env\.ADMIN_TOKEN/);
 });
 
+test("driver offers are limited to available approved drivers and matching capacity/vehicle", () => {
+  assert.match(source, /driverAvailability/);
+  assert.match(source, /JOIN drivers d ON d\.user_id=\?/);
+  assert.match(source, /HAVING COALESCE\(SUM\(i\.weight_ton\),0\)<=d\.capacity_ton/);
+});
+test("invoice sync does not rewrite an invoice after a transport request starts", () => {
+  assert.match(source, /WHERE invoices\.status='ready'/);
+});
 test("online payments remain disabled in the isolated preview", () => {
   assert.match(source, /onlinePayments:false/);
 });
