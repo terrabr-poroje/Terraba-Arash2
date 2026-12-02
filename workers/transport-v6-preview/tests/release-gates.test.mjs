@@ -48,6 +48,12 @@ test("driver offers are limited to available approved drivers and matching capac
 test("invoice sync does not rewrite an invoice after a transport request starts", () => {
   assert.match(source, /WHERE invoices\.status='ready'/);
 });
+test("schema migration allows rejected invoice reassignment without duplicate mission links", () => {
+  const migration = readFileSync(resolve(here, "../migrations/0002_allow_invoice_reassignment.sql"), "utf8");
+  assert.match(migration, /UNIQUE\(mission_id, invoice_id\)/);
+  assert.doesNotMatch(migration, /UNIQUE\(invoice_id\)/);
+  assert.match(migration, /DROP TABLE mission_invoices/);
+});
 test("online payments remain disabled in the isolated preview", () => {
   assert.match(source, /onlinePayments:false/);
 });
