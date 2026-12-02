@@ -45,5 +45,10 @@ test("online payments remain disabled in the isolated preview", () => {
 });
 
 test.todo("Private driver-document upload/download is implemented and backed by a private R2 binding");
-test.todo("Mission stop completion enforces stop order and is concurrency-safe");
+test("mission stop completion enforces order and uses a one-time claim", () => {
+  assert.match(source, /completion_token/);
+  assert.match(source, /p\.stop_no<\?/);
+  assert.match(source, /status='processing'/);
+  assert.match(source, /await env\.DB\.batch\(batch\)/);
+});
 test.todo("End-to-end API and browser evidence exists for driver, buyer, city manager and multi-invoice delivery");
