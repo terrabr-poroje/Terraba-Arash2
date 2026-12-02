@@ -1,0 +1,13 @@
+{
+  "name": "terrabar-transport-v6-preview",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": [],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "terrabar_transport_v6_sandbox",
+      "database_id": "3d6746cd-ef52-4129-95c1-6a4b1ee7b8e3"
+    }
+  ]
+}

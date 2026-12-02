@@ -1,0 +1,25 @@
+name: Transport V6 preview release gates
+on:
+  push:
+    branches:
+      - audit/transport-v6-preview-2026-12-02
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "workers/transport-v6-preview/**"
+      - "docs/site-integration-contract.md"
+jobs:
+  static-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse Worker source
+        run: node --check workers/transport-v6-preview/src/worker.js
+      - name: Run release-gate checks
+        run: node --test workers/transport-v6-preview/tests/release-gates.test.mjs
+      - name: Run live preview HTTP smoke tests
+        run: node workers/transport-v6-preview/tests/smoke-test.mjs
