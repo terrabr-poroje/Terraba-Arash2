@@ -21,3 +21,5 @@ jobs:
         run: node --check workers/transport-v6-preview/src/worker.js
       - name: Run release-gate checks
         run: node --test workers/transport-v6-preview/tests/release-gates.test.mjs
+      - name: Run live preview HTTP smoke tests
+        run: node workers/transport-v6-preview/tests/smoke-test.mjs
